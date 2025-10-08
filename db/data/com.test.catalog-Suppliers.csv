@@ -1,0 +1,7 @@
+ID;name;contactName;email;phone;address;city;country;website;rating;isActive
+1;TechCorp Solutions;John Smith;john.smith@techcorp.com;+1-555-0101;123 Tech Street;San Francisco;USA;https://techcorp.com;4.5;true
+2;Global Electronics Ltd;Maria Garcia;maria.garcia@globalelec.com;+44-20-7946-0958;456 Innovation Ave;London;UK;https://globalelec.com;4.2;true
+3;Premium Goods Inc;David Chen;david.chen@premiumgoods.com;+86-21-1234-5678;789 Business Park;Shanghai;China;https://premiumgoods.com;4.8;true
+4;Quality Supplies Co;Anna Mueller;anna.mueller@qualitysupplies.de;+49-30-12345678;321 Industrial Zone;Berlin;Germany;https://qualitysupplies.de;4.3;true
+5;Fashion Forward;Sarah Johnson;sarah.johnson@fashionforward.com;+1-555-0202;654 Style Boulevard;New York;USA;https://fashionforward.com;4.1;true
+6;Home & Garden Pro;Michael Brown;michael.brown@hngpro.com;+1-555-0303;987 Garden Way;Portland;USA;https://hngpro.com;4.6;true

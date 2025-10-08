@@ -1,0 +1,7 @@
+ID;name;description;icon;color
+1;Electronics;Electronic devices and gadgets;sap-icon://laptop;blue
+2;Books;Physical and digital books;sap-icon://book;green
+3;Clothing;Fashion and apparel;sap-icon://clothing;purple
+4;Home & Garden;Home improvement and garden supplies;sap-icon://home;orange
+5;Sports & Fitness;Sports equipment and fitness gear;sap-icon://physical-activity;red
+6;Beauty & Health;Beauty products and health items;sap-icon://heart;pink

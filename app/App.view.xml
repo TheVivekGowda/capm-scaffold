@@ -1,0 +1,40 @@
+<mvc:View controllerName="com.test.products.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m">
+    <Shell id="shell">
+        <App id="app">
+            <pages>
+                <Page id="page"
+                    title="Products Management">
+                    <content>
+                        <!-- Search and Filters -->
+                        <Panel headerText="Search & Filters"
+                            class="sapUiResponsiveMargin">
+                            <content>
+                                <VBox>
+                                    <SearchField id="searchField"
+                                        placeholder="Search products..."
+                                        search="onSearch"
+                                        liveChange="onSearch"
+                                        width="100%" />
+                                    <HBox id="filtersContainer"
+                                        class="filters-container" />
+                                </VBox>
+                            </content>
+                        </Panel>
+
+                        <!-- Products List -->
+                        <Panel id="productsContainer"
+                            class="sapUiResponsiveMargin">
+                            <content>
+                                <VBox id="productsList"
+                                    class="product-list" />
+                            </content>
+                        </Panel>
+                    </content>
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

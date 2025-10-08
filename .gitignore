@@ -1,0 +1,30 @@
+# Node.js
+node_modules/
+npm-debug.log
+package-lock.json
+
+# CAP
+gen/
+_out/
+*.db
+*.sqlite
+
+# MTA
+mta_archives/
+resources/
+.mta/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+default-env.json
+

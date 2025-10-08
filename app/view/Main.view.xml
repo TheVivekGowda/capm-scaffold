@@ -1,0 +1,32 @@
+<mvc:View controllerName="com.test.products.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page id="mainPage"
+        title="Products Management"
+        titleAlignment="Center">
+        <content>
+            <!-- Search Field -->
+            <SearchField id="searchField"
+                placeholder="Search products..."
+                width="100%"
+                search=".onSearch"
+                liveChange=".onSearch" />
+
+            <!-- Category Filters -->
+            <HBox id="categoryButtons" wrap="Wrap" width="100%" class="sapUiSmallMarginBottom" />
+
+            <!-- Products List -->
+            <List id="productsList"
+                items="{/filteredProducts}"
+                mode="SingleSelectMaster"
+                selectionChange=".onProductSelect">
+                <StandardListItem title="{name}"
+                    description="{category/name}"
+                    info="${price}"
+                    type="Navigation" />
+            </List>
+        </content>
+    </Page>
+</mvc:View>

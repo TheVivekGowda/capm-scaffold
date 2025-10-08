@@ -1,0 +1,195 @@
+<mvc:View controllerName="com.test.products.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form">
+
+    <uxap:ObjectPageLayout id="objectPageLayout"
+        showTitleInHeaderContent="true"
+        upperCaseAnchorBar="false">
+
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:expandedHeading>
+                    <Title text="{/selectedProduct/name}"
+                        wrapping="true" />
+                </uxap:expandedHeading>
+
+                <uxap:snappedHeading>
+                    <FlexBox fitContainer="true"
+                        alignItems="Center">
+                        <Title text="{/selectedProduct/name}"
+                            wrapping="true" />
+                    </FlexBox>
+                </uxap:snappedHeading>
+
+                <uxap:expandedContent>
+                    <Text text="{/selectedProduct/description}" />
+                </uxap:expandedContent>
+
+                <uxap:snappedContent>
+                    <Text text="${/selectedProduct/price} USD" />
+                </uxap:snappedContent>
+
+                <uxap:actions>
+                    <Button text="Edit"
+                        type="Emphasized"
+                        press=".onEdit" />
+                    <Button text="Delete"
+                        type="Reject"
+                        press=".onDelete" />
+                    <Button text="Copy"
+                        press=".onMore" />
+                    <Button icon="sap-icon://action"
+                        press=".onMore" />
+                </uxap:actions>
+
+                <uxap:navigationActions>
+                    <Button icon="sap-icon://full-screen"
+                        type="Transparent"
+                        press=".onFullScreen" />
+                    <Button icon="sap-icon://exit-full-screen"
+                        type="Transparent"
+                        press=".onExitFullScreen"
+                        visible="false" />
+                    <Button icon="sap-icon://decline"
+                        type="Transparent"
+                        press=".onNavBack" />
+                </uxap:navigationActions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:headerContent>
+            <layout:HorizontalLayout allowWrapping="true">
+                <layout:VerticalLayout class="sapUiMediumMarginEnd">
+                    <ObjectAttribute title="Price"
+                        text="${/selectedProduct/price} USD" />
+                    <ObjectAttribute title="Category"
+                        text="{/selectedProduct/category/name}" />
+                </layout:VerticalLayout>
+
+                <layout:VerticalLayout class="sapUiMediumMarginEnd">
+                    <ObjectAttribute title="Stock"
+                        text="{/selectedProduct/stock} units" />
+                    <ObjectStatus title="Status"
+                        text="{= ${/selectedProduct/stock} > 50 ? 'In Stock' : ${/selectedProduct/stock} > 10 ? 'Limited' : 'Low Stock'}"
+                        state="{= ${/selectedProduct/stock} > 50 ? 'Success' : ${/selectedProduct/stock} > 10 ? 'Warning' : 'Error'}" />
+                </layout:VerticalLayout>
+
+                <layout:VerticalLayout class="sapUiMediumMarginEnd">
+                    <ObjectAttribute title="Weight"
+                        text="{/selectedProduct/weight} kg" />
+                    <ObjectAttribute title="Warranty"
+                        text="{/selectedProduct/warranty} months" />
+                </layout:VerticalLayout>
+
+                <layout:VerticalLayout>
+                    <Label text="Rating" />
+                    <RatingIndicator value="{/selectedProduct/rating}"
+                        maxValue="5"
+                        editable="false" />
+                </layout:VerticalLayout>
+            </layout:HorizontalLayout>
+        </uxap:headerContent>
+
+        <uxap:sections>
+            <!-- Product Details Section -->
+            <uxap:ObjectPageSection title="Product Details"
+                titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+                            <f:SimpleForm editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="4"
+                                labelSpanL="4"
+                                labelSpanM="4"
+                                labelSpanS="12"
+                                emptySpanXL="0"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                emptySpanS="0"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="1">
+                                <f:content>
+                                    <Label text="Product Name" />
+                                    <Text text="{/selectedProduct/name}" />
+
+                                    <Label text="Description" />
+                                    <Text text="{/selectedProduct/description}" />
+
+                                    <Label text="Dimensions" />
+                                    <Text text="{/selectedProduct/dimensions}" />
+
+                                    <Label text="Color" />
+                                    <Text text="{/selectedProduct/color}" />
+
+                                    <Label text="Material" />
+                                    <Text text="{/selectedProduct/material}" />
+
+                                    <Label text="Stock Quantity" />
+                                    <Text text="{/selectedProduct/stock} units" />
+                                </f:content>
+                            </f:SimpleForm>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- Supplier Information Section -->
+            <uxap:ObjectPageSection title="Supplier Information"
+                titleUppercase="false">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+                            <f:SimpleForm editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="4"
+                                labelSpanL="4"
+                                labelSpanM="4"
+                                labelSpanS="12"
+                                emptySpanXL="0"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                emptySpanS="0"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="1">
+                                <f:content>
+                                    <Label text="Supplier Name" />
+                                    <Text text="{/selectedProduct/supplier/name}" />
+
+                                    <Label text="Contact Person" />
+                                    <Text text="{/selectedProduct/supplier/contactName}" />
+
+                                    <Label text="Email Address" />
+                                    <Link text="{/selectedProduct/supplier/email}"
+                                        href="mailto:{/selectedProduct/supplier/email}" />
+
+                                    <Label text="Phone Number" />
+                                    <Text text="{/selectedProduct/supplier/phone}" />
+
+                                    <Label text="Website" />
+                                    <Link text="{/selectedProduct/supplier/website}"
+                                        href="https://{/selectedProduct/supplier/website}"
+                                        target="_blank" />
+
+                                    <Label text="Address" />
+                                    <Text text="{/selectedProduct/supplier/address}, {/selectedProduct/supplier/city}, {/selectedProduct/supplier/country}" />
+
+                                    <Label text="Supplier Rating" />
+                                    <RatingIndicator value="{/selectedProduct/supplier/rating}"
+                                        maxValue="5"
+                                        editable="false" />
+                                </f:content>
+                            </f:SimpleForm>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+</mvc:View>
